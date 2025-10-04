@@ -1,0 +1,30 @@
+<%- include('partials/_header') %>
+<main class="main">
+    <div class="upper-main">
+        <video src="video/bg video.mp4" class="bgvideo" muted loop autoplay></video>
+        <div class="content">
+            <p class="work">WEB DEVELOPER / DESIGNER</p>
+            <p class="name">Kshitij Bhale</p>
+            <p class="description">A formal UI / UX designer who tries to give every element a silk touch of creativness
+            </p>
+        </div>
+    </div>
+    <div class="mid-main">
+        <div class="mid-main-content">
+            <% projects.forEach(project => { %>
+                <div class="project1">
+                    <img src="<%= project.image_home %>" alt="<%= project.name %>" class="dxuiimg">
+                    <div class="mid-main-content-info">
+                        <div class="mid-main-content-info-info">
+                            <p class="heading1"><%= project.name.toUpperCase() %> WEB DEVELOPER</p>
+                            <p class="heading2"><%= project.short_description %></p>
+                            <p class="heading3"><%= project.description_1 %></p>
+                        </div>
+                        <a href="/<%= project.id %>_project.html" class="explore">Explore</a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</main>
+<%- include('partials/_footer') %>
