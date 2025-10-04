@@ -1,0 +1,96 @@
+<%- include('partials/_header') %>
+<main class="main">
+    <!-- Main info of the project -->
+    <div class="project">
+        <img src="<%= project.image_project_page %>" alt="<%= project.name %>" class="project-bgimage1">
+        <div class="project-info">
+            <div class="leftcontent">
+                <p class="section-heading" style="font-weight: 700; font-size: 54px;"><%= project.name %></p>
+                <div class="information">
+                    <div class="info">
+                        <p class="info-heading">Role</p>
+                        <p class="info-heading-des"><%= project.role %></p>
+                    </div>
+                    <div class="info">
+                        <p class="info-heading">Tools</p>
+                        <p class="info-heading-des"><%= project.tools %></p>
+                    </div>
+                    <div class="info">
+                        <p class="info-heading">Team name</p>
+                        <p class="info-heading-des"><%= project.team_name %></p>
+                    </div>
+                </div>
+            </div>
+            <%- project.logo %>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="54" height="26" viewBox="0 0 54 26" fill="none">
+            <path d="M2.85254 2.50171L26.3305 23.6625C26.711 24.0054 27.289 24.0054 27.6695 23.6625L51.1475 2.50171" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <!-- Project description -->
+    <div class="project-description">
+        <p class="project-description-top"><%= project.long_description %></p>
+        <div class="project-description-bottom">
+            <div class="project-description-bottom-left">
+                <p class="project-name-description"><%= project.name %></p>
+                <p class="exp-duration"><%= project.exp_duration %></p>
+                <a href="<%= project.website_url %>" class="visitbtn" target="_blank">Visit site</a>
+            </div>
+            <div class="project-description-bottom-right">
+                <p class="current-status"><%= project.current_status %></p>
+                <p class="my-experience"><%= project.my_experience %></p>
+            </div>
+        </div>
+    </div>
+    <!-- Colors Section -->
+    <div class="section">
+        <p class="section-heading">Colors</p>
+        <div class="colors">
+            <% project.colors.forEach(color => { %>
+                <div class="color" style="background-color: <%= color %>;"><%= color %></div>
+            <% }) %>
+        </div>
+    </div>
+    <!-- Typography Section -->
+     <div class="section">
+        <p class="section-heading">Typography</p>
+        <div class="typography">
+            <p class="font"><%= project.typography %></p>
+        </div>
+    </div>
+    <!-- More projects section -->
+    <div class="section">
+        <p class="section-heading">More projects</p>
+        <div class="projects">
+            <% project.more_projects.forEach(p => { %>
+                <a class="redirect" href="/<%= p %>.html">
+                    <p class="project-name"><%= p %></p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none"
+                    class="arrow">
+                        <path
+                            d="M19.0917 8.38972C19.4822 7.9992 19.4822 7.36603 19.0917 6.97551L12.7277 0.611549C12.3372 0.221025 11.704 0.221025 11.3135 0.611549C10.923 1.00207 10.923 1.63524 11.3135 2.02576L16.9704 7.68262L11.3135 13.3395C10.923 13.73 10.923 14.3632 11.3135 14.7537C11.704 15.1442 12.3372 15.1442 12.7277 14.7537L19.0917 8.38972ZM0.600342 8.68262H18.3846V6.68262H0.600342V8.68262Z"
+                            fill="white" />
+                    </svg>
+                </a>
+            <% }) %>
+        </div>
+    </div>
+    <!-- Upcoming Projects Section -->
+    <div class="section">
+        <p class="section-heading">Upcoming projects</p>
+        <div class="projects">
+             <% project.upcoming_projects.forEach(p => { %>
+                <a class="redirect" href="#">
+                    <p class="project-name"><%= p %></p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 20 16" fill="none"
+                        class="arrow">
+                        <path
+                            d="M19.0917 8.38972C19.4822 7.9992 19.4822 7.36603 19.0917 6.97551L12.7277 0.611549C12.3372 0.221025 11.704 0.221025 11.3135 0.611549C10.923 1.00207 10.923 1.63524 11.3135 2.02576L16.9704 7.68262L11.3135 13.3395C10.923 13.73 10.923 14.3632 11.3135 14.7537C11.704 15.1442 12.3372 15.1442 12.7277 14.7537L19.0917 8.38972ZM0.600342 8.68262H18.3846V6.68262H0.600342V8.68262Z"
+                            fill="white" />
+                    </svg>
+                </a>
+            <% }) %>
+        </div>
+    </div>
+</main>
+<%- include('partials/_footer') %>

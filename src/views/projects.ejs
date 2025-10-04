@@ -1,0 +1,30 @@
+<%- include('partials/_header') %>
+<main class="main">
+  <% projects.forEach(project => { %>
+    <div class="project">
+      <img src="<%= project.image_project_page %>" alt="<%= project.name %>" class="project-bgimage1">
+      <div class="project-info">
+        <div class="leftcontent">
+          <p class="project-name"><%= project.name %></p>
+          <div class="information">
+            <div class="info">
+              <p class="info-heading">Role</p>
+              <p class="info-heading-des"><%= project.role %></p>
+            </div>
+            <div class="info">
+              <p class="info-heading">Tools</p>
+              <p class="info-heading-des"><%= project.tools %></p>
+            </div>
+            <div class="info">
+              <p class="info-heading">Team name</p>
+              <p class="info-heading-des"><%= project.team_name %></p>
+            </div>
+          </div>
+        </div>
+        <%- project.logo %>
+      </div>
+      <a href="/<%= project.id %>_project.html" class="viewprojectbtn">VIEW PROJECT</a>
+    </div>
+  <% }) %>
+</main>
+<%- include('partials/_footer') %>
